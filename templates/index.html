@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ASCII Art Generator</title>
+    <style>
+      body { font-family: monospace; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+      pre  { background: #f4f4f4; padding: 16px; overflow-x: auto; border-radius: 6px; }
+      .error { color: red; }
+    </style>
+  </head>
+  <body>
+    <h1>ASCII Art Generator</h1>
+
+    <form action="/ascii-art" method="POST">
+      <label for="text">Your text:</label><br />
+      <textarea id="text" name="text" rows="3" cols="40"></textarea><br /><br />
+
+      <fieldset>
+        <legend>Choose a banner:</legend>
+        <label><input type="radio" name="banner" value="standard" checked /> Standard</label>
+        <label><input type="radio" name="banner" value="shadow" /> Shadow</label>
+        <label><input type="radio" name="banner" value="thinkertoy" /> Thinkertoy</label>
+      </fieldset>
+      <br />
+      <button type="submit">Generate</button>
+    </form>
+
+    {{if .Error}}
+      <p class="error">{{.Error}}</p>
+    {{end}}
+
+    {{if .Result}}
+      <h2>Result:</h2>
+      <pre>{{.Result}}</pre>
+    {{end}}
+  </body>
+</html>
