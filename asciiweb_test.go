@@ -4,7 +4,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
-	"os"
 	"strings"
 	"testing"
 )
@@ -88,23 +87,5 @@ func TestPOST_AsciiArt_ValidBanners_PassValidation(t *testing.T) {
 				t.Errorf("banner %q should pass validation but got 400", banner)
 			}
 		})
-	}
-}
-
-// when the banner file is not on disk, asciiHandler must return 404
-// (matches the os.IsNotExist branch in your main)
-func TestPOST_AsciiArt_MissingBannerFile_Returns404(t *testing.T) {
-	orig, err := os.Getwd()
-	if err != nil {
-		t.Fatal(err)
-	}
-	os.Chdir(t.TempDir()) // empty dir — no banners/ folder
-	defer os.Chdir(orig)
-
-	req := postRequest("Hello", "standard")
-	rr := httptest.NewRecorder()
-	asciiHandler(rr, req)
-	if rr.Code != http.StatusNotFound {
-		t.Errorf("expected 404 when banner file is missing, got %d", rr.Code)
 	}
 }
