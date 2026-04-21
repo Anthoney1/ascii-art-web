@@ -19,7 +19,7 @@ Then open [http://localhost:8080](http://localhost:8080) in your browser.
 ### How to use
 1. Type your text in the input field
 2. Select a banner style
-3. Click **Generate**
+3. Click **Generate Ascii-Art**
 
 ## Implementation details
 
