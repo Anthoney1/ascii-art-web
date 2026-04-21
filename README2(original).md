@@ -9,7 +9,6 @@ A web-based GUI for generating ASCII art from text using three classic banner st
 - Abdulmalik Ojo (@abojo)
 
 
-
 ## Usage
 
 ### Run the server
