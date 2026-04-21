@@ -13,7 +13,7 @@
     <h1>ASCII Art Generator</h1>
 
     <form action="/ascii-art" method="POST">
-      <label for="text">Your text:</label><br />
+      <label for="text">Enter text to generate Ascii-Art :</label><br />
       <textarea id="text" name="text" rows="3" cols="40"></textarea><br /><br />
 
       <fieldset>
@@ -23,7 +23,7 @@
         <label><input type="radio" name="banner" value="thinkertoy" /> Thinkertoy</label>
       </fieldset>
       <br />
-      <button type="submit">Generate</button>
+      <button type="submit">Generate Ascii-Art</button>
     </form>
 
     {{if .Error}}
