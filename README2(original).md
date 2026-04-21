@@ -8,6 +8,7 @@ A web-based GUI for generating ASCII art from text using three classic banner st
 - Jeremiah Uchechukwu (@juchechu)
 - Abdulmalik Ojo (@abojo)
 
+
 ## Usage
 
 ### Run the server
